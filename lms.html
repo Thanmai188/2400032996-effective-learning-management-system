@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduSphere LMS</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .center-box {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5563c1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard {
+            padding: 20px;
+            color: white;
+        }
+
+        .menu button {
+            margin: 5px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        #loader {
+            text-align: center;
+            margin-top: 200px;
+            color: white;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="center-box">
+    <h2>EduSphere LMS 🎓</h2>
+
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <select id="role">
+        <option value="Admin">Admin</option>
+        <option value="Instructor">Instructor</option>
+        <option value="Student">Student</option>
+        <option value="Content Creator">Content Creator</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+    <p><b>Demo Credentials:</b><br>Username: admin<br>Password: 1234</p>
+</div>
+
+<!-- LOADER -->
+<div id="loader" class="hidden">
+    ⏳ Loading Dashboard...
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="hidden dashboard">
+    <h1>Welcome to Dashboard 👋</h1>
+    <h3 id="displayRole"></h3>
+
+    <div class="menu">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('assignments')">Assignments</button>
+        <button onclick="showSection('submission')">Submission</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="home" class="card">
+        <h3>Home</h3>
+        <p>Your learning journey starts here 🚀</p>
+    </div>
+
+    <div id="assignments" class="card hidden">
+        <h3>Assignments</h3>
+        <ul>
+            <li>FSAD LMS Project - Due 30th March</li>
+            <li>Database Mini Project - Due 5th April</li>
+        </ul>
+    </div>
+
+    <div id="submission" class="card hidden">
+        <h3>Submit Assignment</h3>
+        <input type="file">
+        <br><br>
+        <button onclick="submitAssignment()">Submit</button>
+        <p id="successMsg"></p>
+    </div>
+
+</div>
+
+<script>
+
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+    var role = document.getElementById("role").value;
+
+    if(user === "admin" && pass === "1234") {
+
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("loader").classList.remove("hidden");
+
+        setTimeout(function(){
+            document.getElementById("loader").classList.add("hidden");
+            document.getElementById("dashboardPage").classList.remove("hidden");
+            document.getElementById("displayRole").innerText = "Logged in as: " + role;
+        }, 4000);
+
+    } else {
+        alert("Invalid Credentials!");
+    }
+}
+
+function showSection(section) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("assignments").classList.add("hidden");
+    document.getElementById("submission").classList.add("hidden");
+
+    document.getElementById(section).classList.remove("hidden");
+}
+
+function submitAssignment() {
+    document.getElementById("successMsg").innerHTML = "✅ Assignment Submitted Successfully!";
+    document.getElementById("successMsg").classList.add("success");
+}
+
+function logout() {
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
